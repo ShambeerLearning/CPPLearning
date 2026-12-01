@@ -3,5 +3,9 @@ project(CPPLearning)
 
 set(CMAKE_CXX_STANDARD 14)
 
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 add_executable(CPPLearning
-        src/lessons/lesson4/lesson_4-string_7.cpp)
+        "src/lessons/lesson5/zad.cpp")
