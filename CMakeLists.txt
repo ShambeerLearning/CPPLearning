@@ -8,4 +8,4 @@ if(MSVC)
 endif()
 
 add_executable(CPPLearning
-        "src/lessons/lesson6/file5.cpp")
+        "src/lessons/lesson7/file3.cpp")
