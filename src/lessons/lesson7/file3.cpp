@@ -6,9 +6,10 @@ struct sp
 	sp* next;
 };
 
-void inputList(sp* head_stack, sp* p_stack, sp* tail_stack) {
+void inputList(sp*& head_stack, sp*& p_stack, sp*& tail_stack) {
 	int* x = new int;
 
+	std::cout << "Input elements through Enter, and type 0 for end list: " << std::endl;
 	while (true) {
 		std::cin >> *x;
 		if (*x == 0) {
@@ -35,19 +36,28 @@ void inputList(sp* head_stack, sp* p_stack, sp* tail_stack) {
 	delete x;
 }
 
-void showList(sp* p_stack, sp* head_stack) {
+void showList(sp*& p_stack, sp*& head_stack) {
 	p_stack = head_stack;
+	std::cout << std::endl << "Elemtents in list: ";
 	while (p_stack != NULL)
 	{
 		std::cout << p_stack->info << " ";
 		p_stack = p_stack->next;
 	}
+
+	delete p_stack;
+	delete head_stack;
 }
 
 int main() {
 	sp* p; //указатель на текущий элемент
 	sp* tail; //указатель на хвост
-	sp* head = NULL;
+	sp* head;
+
+	head = NULL;
+	p = NULL;
+	tail = NULL;
+	
 
 	inputList(head, p, tail);
 	showList(p, head);
